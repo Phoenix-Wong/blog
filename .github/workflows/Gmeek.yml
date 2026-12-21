@@ -64,6 +64,9 @@ jobs:
           git push || echo "nothing to push"
           sleep 3
           
+      - name: Render reading pages
+        run: python reader/build.py
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

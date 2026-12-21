@@ -1,0 +1,29 @@
+:root{color-scheme:light dark;--paper:#fafbf9;--ink:#212e35;--link:#00675f;--line:#d9e1de;scroll-padding-top:76px}
+@media(prefers-color-scheme:dark){:root{--paper:#171e22;--ink:#dde6e7;--link:#7edccb;--line:#38484e}}
+body{margin:auto;padding:0 5vw;max-width:740px;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui;overflow-wrap:anywhere}
+a,button{color:var(--link);text-underline-offset:4px}
+header,nav,.intro{display:flex;align-items:center;gap:1em}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);height:56px;z-index:2;font-size:14px}
+header span{flex:1;text-align:center}
+header a,nav a,li a{text-decoration:none}
+button{background:none;border:none;padding:8px;cursor:pointer;font-size:17px}
+main{font:var(--size,18px)/1.95 Georgia,"Songti SC","Noto Serif CJK SC",serif}
+h1,h2,h3,h4,.intro,main>ul{font-family:system-ui;line-height:1.5}
+h1{font-size:1.7em;margin:1.5em 0 .6em}
+h2{font-size:1.34em;margin-top:2em}
+.intro{margin:2em 0;gap:6%}
+.intro img{width:32%;box-shadow:0 6px 18px #12263226}
+.intro h1{margin:0;font-size:clamp(20px,4vw,34px)}
+#start{display:inline-block;color:var(--paper);background:var(--link);padding:.55em 1em;border-radius:6px;text-decoration:none}
+main>ul{padding:0;list-style:none}
+main>ul a{display:block;border-bottom:1px solid var(--line);padding:.8em 0}
+a:hover{text-decoration:underline}
+figure{margin:2em 0}img{max-width:100%;height:auto;background:white}
+figcaption,aside,footer{font:14px/1.8 system-ui;opacity:.85}
+aside p:first-of-type{display:inline}
+aside:target{background:#eaba4033}
+pre,table,math[display=block]{display:block;overflow:auto;font-size:.88em}
+pre,blockquote{margin:1em 0;padding:1em;background:#78949914}
+table{border-collapse:collapse}td,th{min-width:5em;border:1px solid var(--line);padding:.45em}
+nav,footer{border-top:1px solid var(--line);margin:2em 0;padding-top:1.2em;justify-content:space-between}
+@media(max-width:540px){header span{font-size:0}.intro{font-size:.86em}h1{font-size:1.45em}}
