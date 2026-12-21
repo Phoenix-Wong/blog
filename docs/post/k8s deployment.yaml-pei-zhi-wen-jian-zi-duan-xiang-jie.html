@@ -48,7 +48,7 @@ spec: # 资源规范字段
   minReadySeconds: 30 #定义新建的 Pod 经过多少秒后才被视为可用
   terminationGracePeriodSeconds: 30 #30秒内 (默认 30s) 还未完全停止，就发送 SIGKILL 信号强制杀死进程。">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://Phoenix-Wong.github.io/blog/post/k8s%20deployment.yaml-pei-zhi-wen-jian-zi-duan-xiang-jie.html">
+<meta property="og:url" content="https://blog.jimlab.xyz/post/k8s%20deployment.yaml-pei-zhi-wen-jian-zi-duan-xiang-jie.html">
 <meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
 <title>k8s deployment.yaml配置文件字段详解</title>
 <link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
@@ -95,7 +95,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     <div id="header">
 <h1 class="postTitle">k8s deployment.yaml配置文件字段详解</h1>
 <div class="title-right">
-    <a href="https://Phoenix-Wong.github.io/blog" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="https://blog.jimlab.xyz" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -221,7 +221,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://Phoenix-Wong.github.io/blog">FicOo</a></div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://blog.jimlab.xyz">FicOo</a></div>
 <div id="footer2">
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
@@ -234,7 +234,7 @@ if(""!=""){
     var startSite=new Date("");
     var diff=now.getTime()-startSite.getTime();
     var diffDay=Math.floor(diff/(1000*60*60*24));
-    document.getElementById("runday").innerHTML="网站运行"+diffDay+"天"+" • ";
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
 }
 </script></div>
 </body>
@@ -279,6 +279,7 @@ document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
 function openComments(){
     cm=document.getElementById("comments");
     cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
     cmButton.innerHTML="loading";
     span=document.createElement("span");
     span.setAttribute("class","AnimatedEllipsis");

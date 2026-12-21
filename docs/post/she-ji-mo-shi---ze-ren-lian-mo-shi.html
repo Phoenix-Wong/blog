@@ -18,7 +18,7 @@
 ## 1. 什么是责任链
 责任链设计模式是一种行为型设计模式，其主要目的是解耦请求发送者和请求接收者，让多个对象都有机会处理请求，从而避免请求发送者和接收者之间的紧耦合。">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://Phoenix-Wong.github.io/blog/post/she-ji-mo-shi---ze-ren-lian-mo-shi.html">
+<meta property="og:url" content="https://blog.jimlab.xyz/post/she-ji-mo-shi---ze-ren-lian-mo-shi.html">
 <meta property="og:image" content="https://github.githubassets.com/favicons/favicon.svg">
 <title>设计模式-责任链模式</title>
 <link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
@@ -65,7 +65,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     <div id="header">
 <h1 class="postTitle">设计模式-责任链模式</h1>
 <div class="title-right">
-    <a href="https://Phoenix-Wong.github.io/blog" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="https://blog.jimlab.xyz" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -108,7 +108,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 检查下单时间是否合法，例如检查购买者是否在限定的时间范围内下单。<br>
 真实电商场景中，验证逻辑绝对不仅仅是这些，过之而无不及。</p>
 <p>对于完成这些前置校验逻辑，大部分程序员可能的代码思路如下：</p>
-<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">String</span> <span class="pl-s1">createOrder</span>(<span class="pl-smi">CreateOrderReqDTO</span> <span class="pl-s1">xxx</span>) {
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">String</span> <span class="pl-en">createOrder</span>(<span class="pl-smi">CreateOrderReqDTO</span> <span class="pl-s1">xxx</span>) {
     <span class="pl-c">// 检查商品信息是否存在，包括商品名称、价格、规格等信息</span>
   	<span class="pl-c">// 检查购买数量是否合法，是否超出了最大购买数量或最小购买数量的限制</span>
     <span class="pl-c">// 检查商品库存是否充足，以确保库存足够满足购买者的需求</span>
@@ -141,7 +141,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <span class="pl-c">     */</span>
     <span class="pl-smi">void</span> <span class="pl-en">handler</span>(<span class="pl-smi">T</span> <span class="pl-s1">requestParam</span>);
 }
-创建<span class="pl-s1">一</span>个责任链上下文容器，用于存储与责任链相应的子任务。
+<span class="pl-smi">创建一个责任链上下文容器</span>，<span class="pl-s1">用于存储与责任链相应的子任务</span>。
 
 <span class="pl-k">public</span> <span class="pl-k">final</span> <span class="pl-k">class</span> <span class="pl-smi">OrderCreateChainContext</span>&lt;<span class="pl-smi">T</span>&gt; <span class="pl-k">implements</span> <span class="pl-smi">CommandLineRunner</span> {
     
@@ -190,7 +190,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
         <span class="pl-s1">chainFilterMap</span>.<span class="pl-en">forEach</span>((<span class="pl-s1">beanName</span>, <span class="pl-s1">bean</span>) -&gt; <span class="pl-s1">orderCreateChainHandlerContainer</span>.<span class="pl-en">add</span>(<span class="pl-s1">bean</span>););
     }
 }
-实现 <span class="pl-smi">OrderCreateChainHandler</span> 接口作为责任链处理器，每个具体的实现类负责执行特定的逻辑。
+<span class="pl-smi">实现</span> <span class="pl-s1">OrderCreateChainHandler</span> <span class="pl-s1">接口作为责任链处理器</span>，<span class="pl-s1">每个具体的实现类负责执行特定的逻辑</span>。
 
 <span class="pl-c">// 订单创建参数必填检验</span>
 <span class="pl-c1">@</span><span class="pl-c1">Component</span>
@@ -281,7 +281,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
         <span class="pl-k">return</span> <span class="pl-c1">2</span>;
     }
 }
-通过责任链模式优化，创建订单接口前置校验代码从上千行缩减为<span class="pl-smi">一</span>行。
+<span class="pl-smi">通过责任链模式优化</span>，<span class="pl-s1">创建订单接口前置校验代码从上千行缩减为一行</span>。
 
 <span class="pl-c1">@</span><span class="pl-c1">RequiredArgsConstructor</span>
 <span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">OrderServiceImpl</span> <span class="pl-k">implements</span> <span class="pl-smi">OrderService</span> {
@@ -523,7 +523,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <div class="comments" id="comments"></div>
 
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://Phoenix-Wong.github.io/blog">FicOo</a></div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://blog.jimlab.xyz">FicOo</a></div>
 <div id="footer2">
     <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
@@ -536,7 +536,7 @@ if(""!=""){
     var startSite=new Date("");
     var diff=now.getTime()-startSite.getTime();
     var diffDay=Math.floor(diff/(1000*60*60*24));
-    document.getElementById("runday").innerHTML="网站运行"+diffDay+"天"+" • ";
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
 }
 </script></div>
 </body>
@@ -581,6 +581,7 @@ document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
 function openComments(){
     cm=document.getElementById("comments");
     cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
     cmButton.innerHTML="loading";
     span=document.createElement("span");
     span.setAttribute("class","AnimatedEllipsis");
